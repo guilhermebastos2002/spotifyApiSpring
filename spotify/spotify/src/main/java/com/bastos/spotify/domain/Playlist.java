@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -15,12 +17,13 @@ import lombok.Setter;
 public class Playlist {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int playlistId;
+    private Integer playlistId;
 
     private String titulo;
 
     private int nMusicas;
 
+    @ManyToMany
     private List<Musica> musica;
 
 

@@ -2,6 +2,7 @@ package com.bastos.spotify.service;
 
 import com.bastos.spotify.domain.User;
 import com.bastos.spotify.dto.UserResponse;
+import com.bastos.spotify.exception.UserNotFoundException;
 import com.bastos.spotify.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,7 +15,7 @@ import java.util.List;
 @Service
 public class UserService {
 
-    @Autowired
+
     private final UserRepository userRepository;
     private List<User> usuarios = new ArrayList<>();
 
@@ -31,7 +32,7 @@ public class UserService {
 
     public UserResponse findUserById(int userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado!"));
+                .orElseThrow(() -> new UserNotFoundException());
 
         return new UserResponse(user.getName(), user.getEmail(), user.getPlaylist());
 

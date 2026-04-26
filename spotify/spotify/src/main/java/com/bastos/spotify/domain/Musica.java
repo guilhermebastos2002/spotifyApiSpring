@@ -1,9 +1,6 @@
 package com.bastos.spotify.domain;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,10 +11,11 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "musicas")
+@Entity
 public class Musica {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int musicId;
+    private Integer musicId;
 
     private String musicTitle;
 

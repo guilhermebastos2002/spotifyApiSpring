@@ -9,16 +9,16 @@ import lombok.Setter;
 
 import java.util.List;
 
-@Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Entity(name = "usuários")
 @Table(name = "usuários")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int userId;
+    private Integer userId;
 
     private String name;
 
@@ -26,5 +26,6 @@ public class User {
 
     private String senha;
 
+    @ManyToMany
     private List<Playlist> playlist;
 }
